@@ -1,0 +1,103 @@
+/* Container utama */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Window umum */
+.window {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Header editor */
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Editor style */
+.window:first-of-type {
+  background: #ffffff;
+  border: 2px solid #2563eb; /* biru */
+}
+.window:first-of-type .window-header {
+  background: #2563eb;
+  color: #fff;
+}
+.window:first-of-type textarea {
+  flex: 1;
+  width: 100%;
+  height: 300px;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Preview style */
+.window:last-of-type {
+  background: #1e293b; /* gelap */
+  color: #f1f5f9;
+  border: 2px solid #94a3b8;
+}
+.window:last-of-type .window-header {
+  background: #fbbf24; /* kuning */
+  color: #1e293b;
+}
+.window:last-of-type #preview {
+  padding: 15px;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+/* Tombol close */
+.window-header span:last-child {
+  cursor: pointer;
+  padding: 0 6px;
+  transition: transform 0.2s;
+}
+.window-header span:last-child:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+#editor,
+#preview {
+  width: 100%;
+  min-height: 400px; /* tinggi minimum biar gak mengecil */
+  padding: 10px;
+  border: none;
+  outline: none;
+  resize: none;
+  box-sizing: border-box;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* khusus preview biar ada background */
+#preview {
+  overflow-y: auto;
+}
